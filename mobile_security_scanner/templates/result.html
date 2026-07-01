@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan Results</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            background:#020617;
+
+            font-family:Arial, sans-serif;
+
+            color:white;
+
+            padding:40px;
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:40px;
+
+            color:#38bdf8;
+
+            font-size:40px;
+        }
+
+        .grid{
+
+            display:grid;
+
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+            gap:25px;
+        }
+
+        .card{
+
+            background:#111827;
+
+            padding:25px;
+
+            border-radius:18px;
+
+            box-shadow:0 0 25px rgba(0,255,255,0.08);
+
+            transition:0.3s;
+        }
+
+        .card:hover{
+
+            transform:translateY(-5px);
+        }
+
+        .card h2{
+
+            margin-bottom:15px;
+
+            color:#38bdf8;
+        }
+
+        pre{
+
+            white-space:pre-wrap;
+
+            overflow:auto;
+
+            color:#e2e8f0;
+        }
+
+        .badge{
+
+            display:inline-block;
+
+            margin-top:15px;
+
+            padding:10px 16px;
+
+            border-radius:10px;
+
+            font-weight:bold;
+        }
+
+        .low{
+
+            background:#14532d;
+            color:#22c55e;
+        }
+
+        .medium{
+
+            background:#78350f;
+            color:#f59e0b;
+        }
+
+        .high{
+
+            background:#7f1d1d;
+            color:#ef4444;
+        }
+
+        .buttons{
+
+            margin-top:40px;
+
+            text-align:center;
+        }
+
+        .btn{
+
+            display:inline-block;
+
+            padding:14px 22px;
+
+            border-radius:12px;
+
+            background:#0ea5e9;
+
+            color:white;
+
+            text-decoration:none;
+
+            margin:10px;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#0284c7;
+
+            transform:scale(1.03);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>🛡 Security Scan Report</h1>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>📄 File Information</h2>
+
+            <pre>{{ report.file_name }}</pre>
+
+            <br>
+
+            <h2>🔐 SHA256 Hash</h2>
+
+            <pre>{{ report.sha256 }}</pre>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🛡 Static Analysis</h2>
+
+            <pre>{{ report.static_analysis }}</pre>
+
+        </div>
+
+        <div class="card">
+
+            <h2>⚙ Dynamic Analysis</h2>
+
+            <pre>{{ report.dynamic_analysis }}</pre>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🌐 API Testing</h2>
+
+            <pre>{{ report.api_testing }}</pre>
+
+            {% if report.api_testing.severity == "Low" %}
+                <div class="badge low">LOW RISK</div>
+
+            {% elif report.api_testing.severity == "Medium" %}
+                <div class="badge medium">MEDIUM RISK</div>
+
+            {% elif report.api_testing.severity == "High" %}
+                <div class="badge high">HIGH RISK</div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="/download/{{ pdf_name }}" class="btn">
+            📄 Download PDF Report
+        </a>
+
+        <a href="/" class="btn">
+            ⬅ Scan Another APK
+        </a>
+
+    </div>
+
+</body>
+
+</html>
